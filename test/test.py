@@ -5,6 +5,7 @@ import unittest
 from common import readFile, multiplyResult
 from day01 import day1, findTopThreeCommonIds
 from day02 import day2, findThreeLeastCommonIds
+from day03 import gridFinder
 
 file = "test/test-input.txt"
 badFile = "nofile.txt"
@@ -13,6 +14,44 @@ expectedTopCommonIDList = [76, 57, 43]
 expectedBottomCommonIdList = [45, 55, 78]
 expectedTopProdResult = 186276
 expectBottomProdResult = 193050
+smallGrid = [
+    "#...#",
+    ".....",
+    ".....",
+    ".....",
+    "#...#"
+]
+smallGridHard = [
+    "#.###",
+    ".##.#",
+    "##.##",
+    ".#.#.",
+    ".##.#"
+]
+mediumGrid = [
+    "#...#..",
+    ".......",
+    "..#...#",
+    ".......",
+    "#...#..",
+    ".......",
+    "..#...#"
+]
+hardGrid = [
+    "#.#.#",
+    ".....",
+    "#.#.#",
+    ".....",
+    "#.#.#"
+]
+
+fullGrid = [
+    "#####",
+    "#####",
+    "#####",
+    "#####",
+    "#####"
+]
 
 class ModuleTest(unittest.TestCase):
     def test_getInputOpensFile(self):
@@ -28,6 +67,21 @@ class ModuleTest(unittest.TestCase):
 
     def test_multiplyResult(self):
         self.assertEqual(multiplyResult(expectedTopCommonIDList), expectedTopProdResult)
+
+    def test_smallGrid(self):
+        self.assertEqual(gridFinder(smallGrid), 1)
+
+    def test_smallGridHard(self):
+        self.assertEqual(gridFinder(smallGridHard), 1)
+
+    def test_mediumGrid(self):
+        self.assertEqual(gridFinder(mediumGrid), 2)
+
+    def test_hardGrid(self):
+        self.assertEqual(gridFinder(hardGrid), 5)
+
+    def test_fullGrid(self):
+        self.assertEqual(gridFinder(fullGrid), 30)
 
 class RunTest(unittest.TestCase):
     def test_day1(self):
