@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 import getopt
+from posixpath import isfile
 from sys import argv, exit, path
+from pathlib import Path
 path.append('src')
-from common import readFile
 from day01 import day1
 from day02 import day2
+from day03 import day3
 
-dayFunctions = {1: day1, 2: day2}
+dayFunctions = {1: day1, 2: day2, 3: day3}
 MIN_DAYS = min(dayFunctions.keys())
 MAX_DAYS = max(dayFunctions.keys())
 
@@ -41,8 +43,12 @@ def main():
         print(f'Day must be a number between {MIN_DAYS} and {MAX_DAYS}')
         exit(1)
 
-    idList = readFile(input)
-    print(dayFunctions[int(day)](idList))
+    file = Path(input)
+    if not file.is_file():
+        print(f'Unable to access file: {input}')
+        exit(1)
+
+    print(dayFunctions[int(day)](input))
 
 if __name__ == "__main__":
     main()

@@ -1,4 +1,4 @@
-from common import multiplyResult
+from common import readIdFile, multiplyResult
 
 def findThreeLeastCommonIds(idList):
     bottom3 = []
@@ -18,8 +18,9 @@ def findThreeLeastCommonIds(idList):
     bottom3.sort()
     return bottom3
 
-def day2(idList):
+def day2(inputFile):
     print("Running Day 2\n")
+    idList = readIdFile(inputFile)
     mostCommonIds = findThreeLeastCommonIds(idList)
     result = multiplyResult(mostCommonIds)
     return result
