@@ -1,4 +1,4 @@
-from common import multiplyResult
+from common import readIdFile, multiplyResult
 
 def findTopThreeCommonIds(idList):
     top3 = []
@@ -18,8 +18,9 @@ def findTopThreeCommonIds(idList):
     top3.sort(reverse=True)
     return top3
 
-def day1(idList):
+def day1(inputFile):
     print("Running Day 1\n")
+    idList = readIdFile(inputFile)
     mostCommonIds = findTopThreeCommonIds(idList)
     result = multiplyResult(mostCommonIds)
     return result
