@@ -1,17 +1,6 @@
-# Input https://adventofcode.com/2026/day/1/input
-from math import prod
-from sys import exit
-import urllib.request as request
+from common import multiplyResult
 
-def readFile(path):
-    try:
-        with open(path) as f:
-            return  [int(line.rstrip()) for line in f]
-    except:
-        print("\nFailed to open file: ", path)
-        exit(1)
-
-def findThreeCommonIds(idList):
+def findTopThreeCommonIds(idList):
     top3 = []
     idDict = {}
     for id in idList:
@@ -29,6 +18,8 @@ def findThreeCommonIds(idList):
     top3.sort(reverse=True)
     return top3
 
-def multiplyResult(returnList):
-    result = prod(returnList)
+def day1(idList):
+    print("Running Day 1\n")
+    mostCommonIds = findTopThreeCommonIds(idList)
+    result = multiplyResult(mostCommonIds)
     return result
